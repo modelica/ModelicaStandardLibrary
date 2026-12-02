@@ -1480,20 +1480,22 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
       SI.ThermalConductivity lambda_reduced "Reduced lambda";
       SI.ThermalConductivity lambda_crit
         "Enhancement of lambda in the critical region";
-      Real chi_star "Dimensionless susceptibility";
-      Real chi_star_ref "Dimensionless susceptibility at the reference temperature";
-      Real delta_chi "Chi_star - chi_star_ref";
-      Real rho_molar "Molar density [mol/l]";
-      Real dddp "Derivative of density w.r.t. pressure";
-      Real dddp_ref "Derivative of density w.r.t. pressure for reference state";
+      Real chi_star(unit="1") "Dimensionless susceptibility";
+      Real chi_star_ref(unit="1") "Dimensionless susceptibility at the reference temperature";
+      Real delta_chi(unit="1") "Chi_star - chi_star_ref";
+      Real rho_molar(unit="mol/l") "Molar density";
+      SI.DerDensityByPressure dddp "Derivative of density w.r.t. pressure";
+      SI.DerDensityByPressure dddp_ref "Derivative of density w.r.t. pressure for reference state";
       SI.Length xi "Correlation length";
       SI.SpecificHeatCapacity cp
         "Specific heat capacity at constant pressure";
       SI.SpecificHeatCapacity cv
         "Specific heat capacity at constant volume";
       SI.DynamicViscosity eta "Dynamic viscosity";
-      Real omega "Crossover function";
-      Real omega_0 "Crossover function";
+      Real omega(unit="1") "Crossover function";
+      Real omega_0(unit="1") "Crossover function";
+      constant Real m3_to_l(unit="l/m3") = 1'1' "Liters per cubic meter";
+      constant Real kPa_to_Pa(unit="Pa/kPa") = 1'1' "Pascals per kilopascal";
 
     algorithm
       f := f_R134a(state.d, state.T);
@@ -1503,8 +1505,7 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
       lambda_dg := coeff.a_0 + coeff.a_1*state.T;
 
       // reduced lambda
-      rho_molar := state.d/(R134aData.data.MM*1000);
-      // [mol/L]
+      rho_molar := state.d/R134aData.data.MM/m3_to_l;
       lambda_reduced := 0;
       for i in 1:4 loop
         lambda_reduced := lambda_reduced + coeff.b[i]*(rho_molar/coeff.rho_crit)
@@ -1514,12 +1515,12 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
 
       // critical lambda
       dddp := 1/(f.R_s*f.T*f.delta*(2.0*f.fdelta + f.delta*f.fdeltadelta));
-      chi_star := state.d*coeff.p_crit*1e3/((coeff.rho_crit*R134aData.data.MM*
-        1000)^2)*dddp;
+      chi_star := state.d*coeff.p_crit*kPa_to_Pa/((coeff.rho_crit*m3_to_l*
+        R134aData.data.MM)^2)*dddp;
       dddp_ref := 1/(f_ref.R_s*f_ref.T*f_ref.delta*(2.0*f_ref.fdelta + f_ref.delta
         *f_ref.fdeltadelta));
-      chi_star_ref := state.d*coeff.p_crit*1e3/((coeff.rho_crit*R134aData.data.MM
-        *1000)^2)*dddp_ref;
+      chi_star_ref := state.d*coeff.p_crit*kPa_to_Pa/((coeff.rho_crit*m3_to_l*
+        R134aData.data.MM)^2)*dddp_ref;
       delta_chi := max(1e-10, (chi_star - chi_star_ref));
       xi := coeff.xi_0*(1/coeff.GAMMA*(delta_chi))^(coeff.nu/coeff.gamma);
       cp := R134aData.data.R_s*(-f.tau*f.tau*f.ftautau + (f.delta*f.fdelta - f.delta
@@ -1529,8 +1530,7 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
       omega := 2/Modelica.Constants.pi*(((cp - cv)/cp)*Modelica.Math.atan(coeff.q_d
         *xi) + cv/cp*coeff.q_d*xi);
       omega_0 := 2/Modelica.Constants.pi*(1 - Modelica.Math.exp(-1/((coeff.q_d*
-        xi)^(-1) + 1/3*(coeff.q_d*xi*coeff.rho_crit/(state.d/(R134aData.data.MM
-        *1000)))^2)));
+        xi)^(-1) + 1/3*(coeff.q_d*xi*coeff.rho_crit/rho_molar)^2)));
       lambda_crit := state.d*cp*(1.03*Modelica.Constants.k*state.T)/(6*Modelica.Constants.pi
         *eta*xi)*(omega - omega_0);
 
