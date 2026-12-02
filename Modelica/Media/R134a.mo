@@ -1423,7 +1423,11 @@ Please note, that the function can also be called in the two-phase region, but t
       Real B_eta "2nd viscosity virial coeff.";
       Real E "Temperature contribution to residual viscosity";
       Real eta_res "Residual part";
-      Real eta_star "Dilute part";
+      Real eta_star "Reduced dilute part";
+      constant SI.Temperature Tstar=1.0 "Reference temperature";
+      constant SI.MolarMass Mstar=1E-003 "Reference molar mass";
+      constant SI.Length sigmastar=1E-009 "Reference length";
+      constant SI.DynamicViscosity etastar=1E-006 "Reference viscosity";
 
     algorithm
       omega_log := 0;
@@ -1432,8 +1436,8 @@ Please note, that the function can also be called in the two-phase region, but t
            - 1);
       end for;
       omega := Modelica.Math.exp(omega_log);
-      eta_star := (K*sqrt(R134aData.data.MM*1000))/((sigma*1e+09)^2*omega)*sqrt(
-        state.T);
+      eta_star := (K*sqrt(R134aData.data.MM/Mstar))/((sigma/sigmastar)^2*omega)*sqrt(
+        state.T/Tstar);
 
       d_red := state.d/R134aData.data.DCRIT;
       E := 1 + c[3]*state.T/R134aData.data.TCRIT;
@@ -1446,7 +1450,7 @@ Please note, that the function can also be called in the two-phase region, but t
       eta_res := (c[1] + B_eta*eta_star)*d_red + c[2]*d_red^2 + (c[5] + c[6]*
         d_red)/(c[4]*E - d_red) - c[5]/(c[4]*E);
 
-      eta := (eta_star + eta_res*1e3)*1e-06;
+      eta := (eta_star + eta_res*1e3)*etastar;
 
       annotation (Documentation(info="<html>
 <p>This function calculates the dynamic viscosity of R134a from the state record (e.g., use setState_phX function for input). The dynamic viscosity is modelled by the corresponding states method of Klein, McLinden and Laesecke (1997).</p>
@@ -1476,20 +1480,22 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
       SI.ThermalConductivity lambda_reduced "Reduced lambda";
       SI.ThermalConductivity lambda_crit
         "Enhancement of lambda in the critical region";
-      SI.ThermalConductivity chi_star "Correlation length";
-      SI.ThermalConductivity chi_star_ref "Correlation length";
-      SI.ThermalConductivity delta_chi "Chi_star - chi_star_ref";
-      Real rho_molar "Molar density [mol/l]";
-      Real dddp "Derivative of density w.r.t. pressure";
-      Real dddp_ref "Derivative of density w.r.t. pressure for reference state";
+      Real chi_star(unit="1") "Dimensionless susceptibility";
+      Real chi_star_ref(unit="1") "Dimensionless susceptibility at the reference temperature";
+      Real delta_chi(unit="1") "Chi_star - chi_star_ref";
+      Real rho_molar(unit="mol/l") "Molar density";
+      SI.DerDensityByPressure dddp "Derivative of density w.r.t. pressure";
+      SI.DerDensityByPressure dddp_ref "Derivative of density w.r.t. pressure for reference state";
       SI.Length xi "Correlation length";
       SI.SpecificHeatCapacity cp
         "Specific heat capacity at constant pressure";
       SI.SpecificHeatCapacity cv
         "Specific heat capacity at constant volume";
       SI.DynamicViscosity eta "Dynamic viscosity";
-      SI.ThermalConductivity omega "Crossover function";
-      SI.ThermalConductivity omega_0 "Crossover function";
+      Real omega(unit="1") "Crossover function";
+      Real omega_0(unit="1") "Crossover function";
+      constant Real m3_to_l(unit="l/m3") = 1'1' "Liters per cubic meter";
+      constant Real kPa_to_Pa(unit="Pa/kPa") = 1'1' "Pascals per kilopascal";
 
     algorithm
       f := f_R134a(state.d, state.T);
@@ -1499,8 +1505,7 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
       lambda_dg := coeff.a_0 + coeff.a_1*state.T;
 
       // reduced lambda
-      rho_molar := state.d/(R134aData.data.MM*1000);
-      // [mol/L]
+      rho_molar := state.d/R134aData.data.MM/m3_to_l;
       lambda_reduced := 0;
       for i in 1:4 loop
         lambda_reduced := lambda_reduced + coeff.b[i]*(rho_molar/coeff.rho_crit)
@@ -1510,12 +1515,12 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
 
       // critical lambda
       dddp := 1/(f.R_s*f.T*f.delta*(2.0*f.fdelta + f.delta*f.fdeltadelta));
-      chi_star := state.d*coeff.p_crit*1e3/((coeff.rho_crit*R134aData.data.MM*
-        1000)^2)*dddp;
+      chi_star := state.d*coeff.p_crit*kPa_to_Pa/((coeff.rho_crit*m3_to_l*
+        R134aData.data.MM)^2)*dddp;
       dddp_ref := 1/(f_ref.R_s*f_ref.T*f_ref.delta*(2.0*f_ref.fdelta + f_ref.delta
         *f_ref.fdeltadelta));
-      chi_star_ref := state.d*coeff.p_crit*1e3/((coeff.rho_crit*R134aData.data.MM
-        *1000)^2)*dddp_ref;
+      chi_star_ref := state.d*coeff.p_crit*kPa_to_Pa/((coeff.rho_crit*m3_to_l*
+        R134aData.data.MM)^2)*dddp_ref;
       delta_chi := max(1e-10, (chi_star - chi_star_ref));
       xi := coeff.xi_0*(1/coeff.GAMMA*(delta_chi))^(coeff.nu/coeff.gamma);
       cp := R134aData.data.R_s*(-f.tau*f.tau*f.ftautau + (f.delta*f.fdelta - f.delta
@@ -1525,8 +1530,7 @@ Int. J. Refrig., Vol. 20, No.3, pp. 208-217, 1997.</dd>
       omega := 2/Modelica.Constants.pi*(((cp - cv)/cp)*Modelica.Math.atan(coeff.q_d
         *xi) + cv/cp*coeff.q_d*xi);
       omega_0 := 2/Modelica.Constants.pi*(1 - Modelica.Math.exp(-1/((coeff.q_d*
-        xi)^(-1) + 1/3*(coeff.q_d*xi*coeff.rho_crit/(state.d/(R134aData.data.MM
-        *1000)))^2)));
+        xi)^(-1) + 1/3*(coeff.q_d*xi*coeff.rho_crit/rho_molar)^2)));
       lambda_crit := state.d*cp*(1.03*Modelica.Constants.k*state.T)/(6*Modelica.Constants.pi
         *eta*xi)*(omega - omega_0);
 
@@ -1922,6 +1926,10 @@ The function cannot be inverted in a numerical way. Please use functions <a href
       Modelica.Media.Common.HelmholtzDerivs f "Helmholtz derivatives";
       Modelica.Media.Common.NewtonDerivatives_ph nDerivs "Newton derivatives";
       Boolean found "Iteration converged";
+      constant SI.TemperatureDifference T_slope=120.0
+        "Slope of the supercritical initial guess for T w.r.t. h/HCRIT";
+      constant Real det_min(unit="J2/(kg2.K)")=1e-10
+        "Smallest magnitude of det";
     algorithm
       i := 0;
       error := 0;
@@ -1938,7 +1946,7 @@ The function cannot be inverted in a numerical way. Please use functions <a href
         d := R134aData.data.FDCRIT*3.0;
         //      dTR.T := data.TCRIT + 10.0;
         // linear approximation that can be made generic
-        T := 270.0 + 120.0*(h/R134aData.data.HCRIT);
+        T := 270.0 + T_slope*(h/R134aData.data.HCRIT);
       else
         liquid := h < 1.01*R134aData.data.HCRIT*Common.CubicSplineEval(localx,
           hl_coef[int, 1:4]);
@@ -1966,8 +1974,8 @@ The function cannot be inverted in a numerical way. Please use functions <a href
           error := if not found then 1 else 0;
         end if;
         det := nDerivs.ht*nDerivs.pd - nDerivs.pt*nDerivs.hd;
-        if abs(det) < 1e-10 then
-          det := sign(det)*1e-10;
+        if abs(det) < det_min then
+          det := sign(det)*det_min;
         end if;
         delt := (nDerivs.pd*dh - nDerivs.hd*dp)/det;
         deld := (nDerivs.ht*dp - nDerivs.pt*dh)/det;
