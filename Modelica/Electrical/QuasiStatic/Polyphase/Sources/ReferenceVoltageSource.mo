@@ -23,7 +23,7 @@ equation
 <p>
 This model describes <em>m</em> variable current sources, with <em>m</em> complex signal inputs,
 specifying the complex current by the complex RMS voltage components.
-Additionally, the frequency of the current source is defined by a real signal input.
+Additionally, the reference angle <code>gamma</code> of the voltage source is defined by a real signal input.
 <em>m</em> <a href=\"modelica://Modelica.Electrical.QuasiStatic.SinglePhase.Sources.VariableCurrentSource\">single-phase VariableCurrentSources</a> are used.
 </p>
 

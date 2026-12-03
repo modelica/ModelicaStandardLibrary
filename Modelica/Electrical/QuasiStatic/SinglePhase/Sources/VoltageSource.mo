@@ -15,7 +15,7 @@ equation
                                          Documentation(info="<html>
 
 <p>
-This is a constant voltage source, specifying the complex voltage by the RMS voltage and the phase shift.
+This is a voltage source with constant complex RMS voltage components and frequency, specifying the complex voltage by the RMS voltage and the phase shift.
 </p>
 
 <h4>See also</h4>

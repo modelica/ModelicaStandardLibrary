@@ -17,7 +17,7 @@ equation
                                             Documentation(info="<html>
 
 <p>
-This is a constant current source, specifying the complex current by the RMS current and the phase shift.
+This is a current source with constant complex RMS current components and frequency, specifying the complex current by the RMS current and the phase shift.
 </p>
 
 <h4>See also</h4>

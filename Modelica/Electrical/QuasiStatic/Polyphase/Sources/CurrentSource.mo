@@ -21,7 +21,8 @@ equation
           fillPattern=FillPattern.Solid)}), Documentation(info="<html>
 
 <p>
-This model describes <em>m</em> constant current sources, specifying the complex currents by the RMS currents and the phase shifts
+This model describes <em>m</em> current sources with constant complex RMS current components and frequency, 
+specifying the complex currents by the RMS currents and the phase shifts
 (defaults are
 <a href=\"modelica://Modelica.Electrical.Polyphase.Functions.symmetricOrientation\">-symmetricOrientation</a>).
 <em>m</em> <a href=\"modelica://Modelica.Electrical.QuasiStatic.SinglePhase.Sources.CurrentSource\">single-phase CurrentSources</a> are used.
