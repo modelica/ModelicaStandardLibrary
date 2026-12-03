@@ -24,7 +24,7 @@ equation
 
 <p>
 This is a current source with a complex signal input, specifying the complex current by the complex RMS current components.
-Additionally, the frequency of the voltage source is defined by a real signal input.
+Additionally, the frequency of the current source is defined by a real signal input.
 </p>
 
 <h4>See also</h4>
