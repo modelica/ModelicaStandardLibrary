@@ -221,11 +221,23 @@ The following libraries, that were previously using version Modelica 4.0.0, were
 <p><br><br>The following <strong><font color=\"blue\">critical errors</font></strong> have been fixed (i.e., errors that can lead to wrong simulation results): </p>
 <table cellspacing=\"0\" cellpadding=\"2\" border=\"1\">
 <tr>
-<td colspan=\"2\"><h4>Library</h4></td>
+<td colspan=\"2\"><h4>Modelica.Electrical.PowerConverters.DCAC.Control</h4></td>
 </tr>
 <tr>
-<td>Component(s)</td>
-<td>Description.</td>
+<td>PWM</td>
+<td>Clarified that parameter uMax is meant as half of DC voltage<br>
+    Corrected the propagation of parameters to svPWM and intersectivePWM</td>
+</tr>
+<tr>
+<td>SVPWM</td>
+<td>Corrected vector sequence in sectors 2,4,6<br>
+    Corrected the reference value for calculation of uRef, assuming uMax is given correctly as half digonal of hexagon</td>
+</tr>
+<tr>
+<td>IntersectivePWM</td>
+<td>Corrected timing of the carrier signals<br>
+    Clarified that parameter uMax is meant as half of DC voltage<br>
+    New parameter overModulation=false or true keeps backwards compatibility but allows both versions</td>
 </tr>
 </table>
 
