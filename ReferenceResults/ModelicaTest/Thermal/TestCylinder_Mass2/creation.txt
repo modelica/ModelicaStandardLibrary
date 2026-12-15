@@ -1,0 +1,20 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Thermal.TestCylinder_Mass2"
+
+// Test info
+generationTool = Dymola 2027x (Dymola Version 2027x, 2026-10-28), 64-bit, Windows
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 391fe5b99 (branch coverage-improvement)
+generationDateAndTime = 2026-12-15 21:47:28 UTC
+libraries = Modelica, ModelicaServices, Complex and ModelicaTest of the coverage-improvement branch (not the built-in MSL of the tool)
+harness = ModCheck (https://github.com/MBILLC/ModCheck), result exported as CSV
+
+// Experiment settings
+StartTime = 0
+StopTime = 2
+Interval = 0.001    // 2000 output intervals
+Tolerance = 1e-07    // two decades below the tolerance at which the case is checked (1e-05), because the case is tolerance-sensitive
+Solver = Cvode
+
+// Why the tolerance is tighter
+// the doubled mass on the spring-damper (c = 100) oscillates after the force pulse on piston 1; at 100x rtol (1e-4) cylinder1.H deviates by 4.6e-2 and springDamper.v_rel by 9.5e-4, so the check run is capped at 1e-5
