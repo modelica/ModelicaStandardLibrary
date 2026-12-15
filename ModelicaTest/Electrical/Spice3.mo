@@ -312,13 +312,13 @@ voltage of 4 V instead of 5 V.
 
     Modelica.Electrical.Spice3.Basic.Ground ground
       annotation (Placement(transformation(extent={{-10,-130},{10,-110}})));
-    parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardMOS2 mcP(VTO=-1, KP=2e-5)
+    parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardMOS2 mcP(VTO=-1, KP=2e-5, RD=1e-4, RS=1e-4, CGSO=1e-10, CGDO=1e-10, CGBO=1e-10)
       annotation (Placement(transformation(extent={{-100,110},{-80,130}})));
-    parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardMOS2 mcN(VTO=1, KP=5e-5)
+    parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardMOS2 mcN(VTO=1, KP=5e-5, RD=1e-4, RS=1e-4, CGSO=1e-10, CGDO=1e-10, CGBO=1e-10)
       annotation (Placement(transformation(extent={{-70,110},{-50,130}})));
     parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardBJT mcBJT(BF=100, IS=1e-16)
       annotation (Placement(transformation(extent={{-40,110},{-20,130}})));
-    parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardJFET mcJFET(VTO=-2, BETA=1e-4)
+    parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardJFET mcJFET(VTO=-2, BETA=1e-4, RD=1e-4, RS=1e-4, CGS=1e-15, CGD=1e-15)
       annotation (Placement(transformation(extent={{-10,110},{10,130}})));
     parameter Modelica.Electrical.Spice3.Semiconductors.ModelcardDIODE mcDiode(IS=1e-14, N=1.5)
       annotation (Placement(transformation(extent={{20,110},{40,130}})));
@@ -386,7 +386,14 @@ The semiconductor models of Spice3 parameterized by model card records declared 
 recommended in the Spice3 users guide: ModelcardMOS2 for a CMOS inverter with M_PMOS2/M_NMOS2,
 ModelcardBJT for an emitter follower with Q_NPNBJT, ModelcardJFET for a source follower with J_NJFJFET,
 ModelcardDIODE for a diode, and ModelcardRESISTOR/ModelcardCAPACITOR for the semiconductor R_Resistor and
-C_Capacitor.
+C_Capacitor. The MOSFET and JFET model cards set small drain and source resistances (RD = RS = 0.1 m&Omega;)
+instead of the default 0, because with a zero resistance
+<code>ird*m_drainResistance = D.v - Dinternal</code> cannot be solved for the drain current
+when the model card is not evaluated at translation, and the simulation stops with a division by zero.
+The resistances make the internal drain and source nodes separate nodes; small gate capacitances
+(MOSFET overlap capacitances CGSO = CGDO = CGBO = 1e-10 F/m, a few fF at these channel widths;
+JFET CGS = CGD = 1 fF) attach them to the gate, without which the internal nodes give a singular
+system at the start.
 </p>
 </html>"));
   end Spice3Modelcards;
