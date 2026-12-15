@@ -1,0 +1,17 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Magnetic.FluxTubes.MaterialRecords"
+
+// Test info
+generationTool = Modelon Impact (impact.modelon.cloud), Optimica Compiler Toolkit, FMI 2.0 ME
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 391fe5b99 (branch coverage-improvement)
+generationDateAndTime = 2026-11-03 02:44:53 UTC
+libraries = Modelica, ModelicaServices, Complex and ModelicaTest of the coverage-improvement branch (not the built-in MSL of the tool)
+harness = ModCheck (https://github.com/MBILLC/ModCheck), result exported as CSV
+
+// Experiment settings
+StartTime = 0
+StopTime = 1
+Interval = 0.002    // 500 output intervals
+Tolerance = 1e-06    // two decades tighter than the experiment annotation (default 1e-4)
+Solver = CVode (BDF), atol = 1e-06
