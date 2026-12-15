@@ -1,0 +1,17 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Electrical.Spice3.Spice3Semiconductors"
+
+// Test info
+generationTool = Modelon Impact (impact.modelon.cloud), Optimica Compiler Toolkit, FMI 2.0 ME
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 66e5a6ae
+generationDateAndTime = 2026-12-15 14:43:12
+libraries = Modelica, ModelicaServices, Complex and ModelicaTest of gitRevision (not the built-in MSL of the tool)
+harness = ModCheck (https://github.com/MBILLC/ModCheck), result exported as CSV
+
+// Experiment settings
+StartTime = 0.0    // from experiment annotation
+StopTime = 0.002    // from experiment annotation
+Interval = 4e-06    // 500 output intervals
+Tolerance = 1e-06    // two decades tighter than the experiment annotation (default 1e-4)
+Solver = CVode (BDF), atol = 1e-06
