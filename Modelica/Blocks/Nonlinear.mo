@@ -19,9 +19,12 @@ package Nonlinear
         assert(uMax >= uMin, "Limiter: Limits must be consistent. However, uMax (=" + String(uMax) +
                              ") < uMin (=" + String(uMin) + ")");
         simplifiedExpr = (if homotopyType == Types.LimiterHomotopy.Linear then u
-                          else if homotopyType == Types.LimiterHomotopy.UpperLimit then uMax
-                          else if homotopyType == Types.LimiterHomotopy.LowerLimit then uMin
-                          else 0);
+                           else
+                               if homotopyType == Types.LimiterHomotopy.UpperLimit then uMax
+                           else
+                               if homotopyType == Types.LimiterHomotopy.LowerLimit then uMin
+                           else
+                               0);
         if strict then
           if homotopyType == Types.LimiterHomotopy.NoHomotopy then
             y = smooth(0, noEvent(if u > uMax then uMax else if u < uMin then uMin else u));
@@ -107,8 +110,10 @@ a lot by removing one strong nonlinearity from the initialization problem.
   equation
     assert(limit1 >= limit2, "Input signals are not consistent: limit1 < limit2");
     simplifiedExpr = (if homotopyType == Types.VariableLimiterHomotopy.Linear then u
-                      else if homotopyType == Types.VariableLimiterHomotopy.Fixed then ySimplified
-                      else 0);
+                       else
+                           if homotopyType == Types.VariableLimiterHomotopy.Fixed then ySimplified
+                       else
+                           0);
     if strict then
       if homotopyType == Types.VariableLimiterHomotopy.NoHomotopy then
         y = smooth(0, noEvent(if u > limit1 then limit1 else if u < limit2 then limit2 else u));
@@ -295,21 +300,23 @@ function of the input with a slope of 1.
 
   block FixedDelay "Delay block with fixed DelayTime"
     extends Modelica.Blocks.Interfaces.SISO;
-    parameter SI.Time delayTime(start=1)
-      "Delay time of output with respect to input signal";
+    import Modelica.Constants.small;
+    parameter SI.Time delayTime(final min=small, start=1)
+      "Delay time (>0) of output with respect to input signal";
 
   equation
     y = delay(u, delayTime);
     annotation (
       Documentation(info="<html>
 <p>
-The Input signal is delayed by a given time instant, or more precisely:
+The Input signal is delayed by a given time instant, or more precisely (delayTime &gt; 0):
 </p>
 <blockquote><pre>
 y = u(time - delayTime) for time &gt; time.start + delayTime
   = u(time.start)       for time &le; time.start + delayTime
 </pre></blockquote>
-</html>"), Icon(
+</html>"),
+           Icon(
       coordinateSystem(preserveAspectRatio=true,
         extent={{-100.0,-100.0},{100.0,100.0}}),
         graphics={
@@ -528,16 +535,17 @@ chapter 11.9, page 412-414, Huethig Verlag Heidelberg, 1994
 
   block VariableDelay "Delay block with variable DelayTime"
     extends Modelica.Blocks.Interfaces.SISO;
-    parameter SI.Duration delayMax(min=0, start=1) "Maximum delay time";
+    import Modelica.Constants.small;
+    parameter SI.Duration delayMax(final min=small, start=1) "Maximum delay time";
 
-    Modelica.Blocks.Interfaces.RealInput delayTime annotation (Placement(
+    Modelica.Blocks.Interfaces.RealInput delayTime(final min=small) annotation (Placement(
           transformation(extent={{-140,-80},{-100,-40}})));
   equation
     y = delay(u, delayTime, delayMax);
     annotation (
       Documentation(info="<html>
 <p>
-The Input signal is delayed by a given time instant, or more precisely:
+The Input signal is delayed by a given time instant, or more precisely  (delayTime &gt; 0):
 </p>
 <blockquote><pre>
 y = u(time - delayTime) for time &gt; time.start + delayTime
