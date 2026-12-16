@@ -2,36 +2,32 @@
 modelName = "Modelica.Electrical.PowerConverters.Examples.ACAC.SoftStarter"
 
 // Test info
-generationTool = Dymola Version 2025x, 2025-01-15
-generationDateAndTime = 2026-05-20 10:36:04
-gitURL = https://github.com/Modelica/ModelicaStandardLibrary/
-gitRevision = 77098739
-gitStatus =  M Resources/BuildProjects/CMake/options.cmake
-
-testPC = LTXA320
-testOS = Windows [Version 10.0.19045]
-testUser = Matthias Schaefer
-testDescription = Modelica.Electrical.PowerConverters from #4775
-compiler = Microsoft Visual Studio 2022
+generationTool = Dymola Version 2027x, 2026-10-28
+generationDateAndTime = 2026-12-16 16:31:40
+gitURL = https://github.com/Modelica/ModelicaStandardLibrary
+gitRevision = 013ea27b
+testPC = e7e99687e7e3
+testOS = Linux [Version #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026]
+testUser = resimuser
+testDescription = Testing Pull Request PR_4893
+compiler = gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 
 // Experiment settings (standardized annotation)
-StartTime = 0.0    // set by user or program default value
+StartTime = 0.0    // from experiment annotation
 StopTime = 10.0    // from experiment annotation
-Interval = 0.0002    // set by user or program default value
+Interval = 0.0002    // from experiment annotation
 Tolerance = 1e-06    // from experiment annotation
 
 // Experiment settings (tool specific)
 // The following lines can be used as mos-script in Dymola
 clearFlags();
-
-openModel("C:\Program Files\Dymola 2025x Refresh 1\Modelica\Library\ModelicaServices 4.1.0\package.mo",true, false);
-openModel("C:\Program Files\Dymola 2025x Refresh 1\Modelica\Library\ModelManagement 1.4.1\package.moe",true, false);
-ModelManagement.Structure.AST.Misc.EraseClasses({"Modelica"});
-openModel("D:\MSL_Nightly\Tests\ModelicaStandardLibrary\Modelica\package.mo",true,true);
-Advanced.HideDymosim := true;
-Advanced.PlaceDymolaSourceFirst := 2;
-Advanced.StoreProtectedVariables := true;
-SetDymolaCompiler("vs", {"CCompiler=MSVC","MSVCDir=C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Auxiliary/Build"});
+openModel("/opt/dymola-2025xRefresh1-x86_64/Modelica/Library/ModelicaServices 4.1.0/package.mo",true, false);
+openModel("/home/resimuser/repos/ModelicaStandardLibrary/Complex.mo",true, false);
+openModel("/home/resimuser/repos/ModelicaStandardLibrary/Modelica/package.mo",true,false);
+openModel("/home/resimuser/repos/ModelicaStandardLibrary/Modelica/package.mo",true,true);Advanced.Simulation.StoreProtectedVariables := true;
+Advanced.Translation.PlaceDymolaSourceFirst := 2;
+Advanced.UI.DemandLoadClassesGUI := false;
+SetDymolaCompiler("vs", {"CCompiler=MSVC","MSVCDir=."});
 experimentSetupOutput(
     textual=false,
     doublePrecision=false,
