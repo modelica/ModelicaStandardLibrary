@@ -19,11 +19,11 @@ package Nonlinear
         assert(uMax >= uMin, "Limiter: Limits must be consistent. However, uMax (=" + String(uMax) +
                              ") < uMin (=" + String(uMin) + ")");
         simplifiedExpr = (if homotopyType == Types.LimiterHomotopy.Linear then u
-                           else
+                            else
                                if homotopyType == Types.LimiterHomotopy.UpperLimit then uMax
-                           else
+                            else
                                if homotopyType == Types.LimiterHomotopy.LowerLimit then uMin
-                           else
+                            else
                                0);
         if strict then
           if homotopyType == Types.LimiterHomotopy.NoHomotopy then
@@ -110,9 +110,9 @@ a lot by removing one strong nonlinearity from the initialization problem.
   equation
     assert(limit1 >= limit2, "Input signals are not consistent: limit1 < limit2");
     simplifiedExpr = (if homotopyType == Types.VariableLimiterHomotopy.Linear then u
-                       else
+                        else
                            if homotopyType == Types.VariableLimiterHomotopy.Fixed then ySimplified
-                       else
+                        else
                            0);
     if strict then
       if homotopyType == Types.VariableLimiterHomotopy.NoHomotopy then
@@ -300,8 +300,7 @@ function of the input with a slope of 1.
 
   block FixedDelay "Delay block with fixed DelayTime"
     extends Modelica.Blocks.Interfaces.SISO;
-    import Modelica.Constants.small;
-    parameter SI.Time delayTime(final min=small, start=1)
+    parameter SI.Time delayTime(final min=Modelica.Constants.small, start=1)
       "Delay time (>0) of output with respect to input signal";
 
   equation
@@ -535,10 +534,9 @@ chapter 11.9, page 412-414, Huethig Verlag Heidelberg, 1994
 
   block VariableDelay "Delay block with variable DelayTime"
     extends Modelica.Blocks.Interfaces.SISO;
-    import Modelica.Constants.small;
-    parameter SI.Duration delayMax(final min=small, start=1) "Maximum delay time";
+    parameter SI.Duration delayMax(final min=Modelica.Constants.small, start=1) "Maximum delay time";
 
-    Modelica.Blocks.Interfaces.RealInput delayTime(final min=small) annotation (Placement(
+    Modelica.Blocks.Interfaces.RealInput delayTime(final min=Modelica.Constants.small) annotation (Placement(
           transformation(extent={{-140,-80},{-100,-40}})));
   equation
     y = delay(u, delayTime, delayMax);
