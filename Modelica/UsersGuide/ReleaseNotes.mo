@@ -237,7 +237,10 @@ Note: the meaning of parameter <code>uMax</code> has been changed to half diagon
 <td>IntersectivePWM</td>
 <td>Corrected timing of the carrier signals<br>
     Clarified that parameter uMax is meant as half of DC voltage<br>
-    New parameter overModulation=false or true keeps backwards compatibility but allows both versions</td>
+    Note: the meaning of parameter <code>uMax</code> has been changed to half of the DC voltage, see non-backward compatible changes above<br>
+    New parameter <code>overModulation = false</code> reproduces the behavior of version 4.1.0
+    (output voltage = reference voltage in the linear range, reduced output voltage due to overmodulation above);
+    <code>overModulation=false</code> avoids overmodulation, but reduces the output voltage by the factor &radic;3/2</td>
 </tr>
 </table>
 
