@@ -5,7 +5,7 @@ model TestPWM "Test pwm result: rms of base harmonic"
   import Modelica.Electrical.PowerConverters.DCAC.Control.reduction;
   parameter Real epsilon=0.005 "Comparison threshold";
   parameter SI.Voltage V_LL=400 "RMS line-to-line voltage";
-  parameter SI.Voltage V_DC=sqrt(2)*V_LL "Ideal DC volatge";
+  parameter SI.Voltage V_DC=sqrt(2)*V_LL "Ideal DC voltage";
   parameter SI.Voltage Vmax=2/3*V_DC*cos(pi/6) "Max. output voltage";
   parameter SI.Frequency f_sw=2000 "Switching frequency";
   parameter SI.Voltage VNom=Vmax/sqrt(2) "Nominal RMS output voltage";

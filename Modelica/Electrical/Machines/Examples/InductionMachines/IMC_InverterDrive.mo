@@ -220,9 +220,9 @@ Default machine parameters are adapted to nominal phase voltage 400 V (delta con
 Be patient, two switching devices cause many event iterations which cost performance.
 </p>
 <p>
-The DC voltage which shows a ripple with a frequency of six times the grid frequency. 
+The DC voltage shows a ripple with a frequency of six times the grid frequency. 
 The average is too low to reach the full nominal voltage at the machine, even with space vector PWM. 
-Additonally the voltage drop at the grid lowers the DC voltage. 
+Additionally the voltage drop at the grid lowers the DC voltage. 
 The machine can't reach nominal speed and draws a higher current.<br>
 Using intersective PWM, the DC voltage is utilized less effectively than with SVPWM (the DC voltage itself does not depend on the PWM method):
 </p>
@@ -239,10 +239,10 @@ Using intersective PWM, the DC voltage is utilized less effectively than with SV
 In both cases the machine's speed is even lower and the current consumption higher.<br>
 The machine's speed is even lower and the current consumption higher.<br>
 <strong>
-A comparison of results obtained with SVPWM and intersective PWM will show remarkable dofferences, 
+A comparison of results obtained with SVPWM and intersective PWM will show remarkable differences, 
 e.g. when looking at the rotor frequency (aimc.airGap.psi_mr[]).
 </strong><br>
-Additional measures like injection of third harmonic would imporve the result of intersective PWM.
+Additional measures like injection of third harmonic would improve the result of intersective PWM.
 An active grid rectifier would lead to a nearly perfect result, since the DC voltage can be controlled.
 </p>
 </html>"));

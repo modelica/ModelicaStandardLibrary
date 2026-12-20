@@ -19,11 +19,11 @@ model TestIntersectivePWM "Test timing of intersectivePWM"
 equation
   when time>tStart then
     assert(abs(carrier[1] - 0.0)<epsilon,
-      "Timing of carrier 1 of ItersectivePWM is wrong");
+      "Timing of carrier 1 of IntersectivePWM is wrong");
     assert(abs(carrier[2] + 2/3)<epsilon,
-      "Timing of carrier 2 of ItersectivePWM is wrong");
+      "Timing of carrier 2 of IntersectivePWM is wrong");
     assert(abs(carrier[3] - 2/3)<epsilon,
-      "Timing of carrier 3 of ItersectivePWM is wrong");
+      "Timing of carrier 3 of IntersectivePWM is wrong");
   end when;
   connect(cosine.y, intersectivePWM.u[1]) annotation (Line(points={{-29,20},{-20,
           20},{-20,-0.5},{-12,-0.5}}, color={0,0,127}));
