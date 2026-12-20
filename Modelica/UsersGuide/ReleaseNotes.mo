@@ -225,8 +225,8 @@ The following libraries, that were previously using version Modelica 4.0.0, were
 </tr>
 <tr>
 <td>PWM</td>
-<td>Clarified that parameter uMax is meant as half of DC voltage<br>
-    Corrected the propagation of parameters to svPWM and intersectivePWM</td>
+<td>Corrected the propagation of parameters to svPWM and intersectivePWM<br>
+    Note: the meaning of parameter <code>uMax</code> has been changed to half of the DC voltage, see non-backward compatible changes above</td>
 </tr>
 <tr>
 <td>SVPWM</td>
