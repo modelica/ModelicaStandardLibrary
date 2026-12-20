@@ -224,7 +224,19 @@ The DC voltage which shows a ripple with a frequency of six times the grid frequ
 The average is too low to reach the full nominal voltage at the machine, even with space vector PWM. 
 Additonally the voltage drop at the grid lowers the DC voltage. 
 The machine can't reach nominal speed and draws a higher current.<br>
-Using intersective PWM, the DC voltage is lower by a factor 3/&pi; than with SVPWM. 
+Using intersective PWM, the DC voltage is utilized less effectively than with SVPWM (the DC voltage itself does not depend on the PWM method):
+</p>
+<ul>
+<li><code>pwm.overModulation = true</code>:
+    The output voltage equals the reference voltage only up to half of the DC voltage,
+    i.e., the linear range is by a factor &radic;3/2 smaller than with SVPWM.
+    Above the linear range, the output voltage is reduced due to overmodulation, see function
+    <a href=\"modelica://Modelica.Electrical.PowerConverters.DCAC.Control.reduction\">reduction</a>.</li>
+<li><code>pwm.overModulation = false</code>:
+    Overmodulation is avoided, but the output voltage is reduced by the factor &radic;3/2 compared to the reference voltage.</li>
+</ul>
+<p>
+In both cases the machine's speed is even lower and the current consumption higher.<br>
 The machine's speed is even lower and the current consumption higher.<br>
 <strong>
 A comparison of results obtained with SVPWM and intersective PWM will show remarkable dofferences, 
