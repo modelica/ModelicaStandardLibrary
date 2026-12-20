@@ -231,7 +231,7 @@ The following libraries, that were previously using version Modelica 4.0.0, were
 <tr>
 <td>SVPWM</td>
 <td>Corrected vector sequence in sectors 2,4,6<br>
-    Corrected the reference value for calculation of uRef, assuming uMax is given correctly as half digonal of hexagon</td>
+Note: the meaning of parameter <code>uMax</code> has been changed to half diagonal of the hexagon, see non-backward compatible changes above</td>
 </tr>
 <tr>
 <td>IntersectivePWM</td>
