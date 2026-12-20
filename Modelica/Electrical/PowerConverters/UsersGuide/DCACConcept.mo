@@ -65,7 +65,7 @@ An overview about the relationships between the voltages is given in Tab. 2.
     <td> V<sub>DC</sub>=&radic;2 &sdot; V<sub>LL</sub></td></tr>
 <tr><td>Maximum of DC voltage (six-pulse) without smoothing</td>
     <td> V<sub>DC</sub>=&radic;2 &sdot; V<sub>LL</sub> &sdot; 3/&pi;</td></tr>
-<tr><td>Considering (fictious) Y-connection of the connected machine</td>
+<tr><td>Considering (fictitious) Y-connection of the connected machine</td>
     <td> </td></tr>
 <tr><td>Half diagonal of hexagon</td>
     <td> |<u>V</u>|=2/3 &sdot; V<sub>DC</sub></td></tr>
