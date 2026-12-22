@@ -1,8 +1,8 @@
 Log-file of program ./dymosim
-(generated: Wed May 20 10:37:41 2026)
+(generated: Tue Dec 22 21:00:20 2026)
 
 dymosim started
-... "ModelicaTest.Electrical.PowerConverters.HalfControlledBridge2mPulse" simulating
+... "ModelicaTest.Electrical.PowerConverters.Examples.ACDC.RectifierBridge2mPulse.HalfControlledBridge2mPulse" simulating
 ... "dsin.txt" loading (dymosim input file)
 ... "result.mat" creating (simulation result file)
 
@@ -10,9 +10,9 @@ Integration started at T = 0 using integration method DASSL
 (DAE multi-step solver (dassl/dasslrt of Petzold modified by Dassault Systemes))
 
 Integration terminated successfully at T = 0.1
-   CPU-time for integration                : 0.019 seconds
-   CPU-time for one grid interval          : 0.038 milliseconds
-   CPU-time for initialization             : 0.001 seconds
+   CPU-time for integration                : 0.12 seconds
+   CPU-time for one grid interval          : 0.24 milliseconds
+   CPU-time for initialization             : 0.00417 seconds
    Number of result points                 : 736
    Number of grid points                   : 501
    Number of accepted steps                : 3291
@@ -29,4 +29,4 @@ Integration terminated successfully at T = 0.1
 Calling terminal section
 ... "dsfinal.txt" creating (final states)
 
-SUCCESSFUL simulation of ModelicaTest.Electrical.PowerConverters.HalfControlledBridge2mPulse
+SUCCESSFUL simulation of ModelicaTest.Electrical.PowerConverters.Examples.ACDC.RectifierBridge2mPulse.HalfControlledBridge2mPulse
