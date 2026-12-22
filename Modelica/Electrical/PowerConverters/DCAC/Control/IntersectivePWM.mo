@@ -33,7 +33,7 @@ public
     each final offset=-cA,
     each final period=1/f,
     final startTime={startTime - 1.5/f + (if refType == ReferenceType.Sawtooth1
-                   then
+                     then
               0 else k)/m/f for k in 0:m - 1})
          if (refType==ReferenceType.Sawtooth1 or refType==ReferenceType.Sawtooth3)
       annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
@@ -46,7 +46,7 @@ public
     each final falling=0.5/f,
     each final period=1/f,
     final startTime={startTime - 1.25/f + (if refType == ReferenceType.Triangle1
-                   then
+                     then
               0 else k)/m/f for k in 0:m - 1})
          if (refType==ReferenceType.Triangle1 or refType==ReferenceType.Triangle3)
       annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
@@ -131,7 +131,7 @@ The amplitude of the carrier signals is <code>uMax</code> = half of the DC volta
 The output voltage equals the reference voltage in the linear range, i.e., up to an amplitude of half of the DC voltage 
 (= &radic;3/2 of the maximum space phasor achievable with space vector PWM). 
 Above the linear range the output voltage is reduced due to overmodulation; 
-function <a href=\\\"modelica://Modelica.Electrical.PowerConverters.DCAC.Control.reduction\\\">reduction</a> can be used to calculate the reduction factor.
+function <a href=\"modelica://Modelica.Electrical.PowerConverters.DCAC.Control.reduction\">reduction</a> can be used to calculate the reduction factor.
 </li>
 <li>
 <code>overModulation = false</code>:
