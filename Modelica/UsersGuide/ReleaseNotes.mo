@@ -221,11 +221,26 @@ The following libraries, that were previously using version Modelica 4.0.0, were
 <p><br><br>The following <strong><font color=\"blue\">critical errors</font></strong> have been fixed (i.e., errors that can lead to wrong simulation results): </p>
 <table cellspacing=\"0\" cellpadding=\"2\" border=\"1\">
 <tr>
-<td colspan=\"2\"><h4>Library</h4></td>
+<td colspan=\"2\"><h4>Modelica.Electrical.PowerConverters.DCAC.Control</h4></td>
 </tr>
 <tr>
-<td>Component(s)</td>
-<td>Description.</td>
+<td>PWM</td>
+<td>Corrected the propagation of parameters to svPWM and intersectivePWM<br>
+    Note: the meaning of parameter <code>uMax</code> has been changed to half of the DC voltage, see non-backward compatible changes above</td>
+</tr>
+<tr>
+<td>SVPWM</td>
+<td>Corrected vector sequence in sectors 2,4,6<br>
+Note: the meaning of parameter <code>uMax</code> has been changed to half diagonal of the hexagon, see non-backward compatible changes above</td>
+</tr>
+<tr>
+<td>IntersectivePWM</td>
+<td>Corrected timing of the carrier signals<br>
+    Clarified that parameter uMax is meant as half of DC voltage<br>
+    Note: the meaning of parameter <code>uMax</code> has been changed to half of the DC voltage, see non-backward compatible changes above<br>
+    New parameter <code>overModulation = false</code> reproduces the behavior of version 4.1.0
+    (output voltage = reference voltage in the linear range, reduced output voltage due to overmodulation above);
+    <code>overModulation=false</code> avoids overmodulation, but reduces the output voltage by the factor &radic;3/2</td>
 </tr>
 </table>
 

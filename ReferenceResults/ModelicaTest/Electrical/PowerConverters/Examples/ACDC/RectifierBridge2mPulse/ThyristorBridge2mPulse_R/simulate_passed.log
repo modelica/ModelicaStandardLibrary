@@ -1,0 +1,32 @@
+Log-file of program ./dymosim
+(generated: Tue Dec 22 21:00:26 2026)
+
+dymosim started
+... "ModelicaTest.Electrical.PowerConverters.Examples.ACDC.RectifierBridge2mPulse.ThyristorBridge2mPulse_R" simulating
+... "dsin.txt" loading (dymosim input file)
+... "result.mat" creating (simulation result file)
+
+Integration started at T = 0 using integration method DASSL
+(DAE multi-step solver (dassl/dasslrt of Petzold modified by Dassault Systemes))
+
+Integration terminated successfully at T = 0.1
+   CPU-time for integration                : 0.0847 seconds
+   CPU-time for one grid interval          : 0.169 milliseconds
+   CPU-time for initialization             : 0.000149 seconds
+   Number of result points                 : 700
+   Number of grid points                   : 501
+   Number of accepted steps                : 2944
+   Number of f-evaluations (dynamics)      : 4806
+   Number of crossing function evaluations : 4092
+   Number of Jacobian-evaluations          : 1623
+   Number of model time events             : 30
+   Number of input time events             : 0
+   Number of state events                  : 89
+   Number of step events                   : 0
+   Minimum integration stepsize            : 1.44e-11
+   Maximum integration stepsize            : 0.00164
+   Maximum integration order               : 5
+Calling terminal section
+... "dsfinal.txt" creating (final states)
+
+SUCCESSFUL simulation of ModelicaTest.Electrical.PowerConverters.Examples.ACDC.RectifierBridge2mPulse.ThyristorBridge2mPulse_R

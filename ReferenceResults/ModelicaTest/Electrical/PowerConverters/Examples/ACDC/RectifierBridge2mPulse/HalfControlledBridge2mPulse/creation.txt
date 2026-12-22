@@ -1,0 +1,50 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Electrical.PowerConverters.Examples.ACDC.RectifierBridge2mPulse.HalfControlledBridge2mPulse"
+
+// Test info
+generationTool = Dymola Version 2027x, 2026-10-28
+generationDateAndTime = 2026-12-22 21:00:19
+gitURL = https://github.com/Modelica/ModelicaStandardLibrary
+gitRevision = fa7a7f0f
+testPC = 8e6a64d028ac
+testOS = Linux [Version #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026]
+testUser = resimuser
+testDescription = Testing Pull Request PR_4812
+compiler = gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+// Experiment settings (standardized annotation)
+StartTime = 0.0    // from experiment annotation
+StopTime = 0.1    // from experiment annotation
+Interval = 0.0002    // from experiment annotation
+Tolerance = 1e-06    // from experiment annotation
+
+// Experiment settings (tool specific)
+// The following lines can be used as mos-script in Dymola
+clearFlags();
+openModel("/opt/dymola-2025xRefresh1-x86_64/Modelica/Library/ModelicaServices 4.1.0/package.mo",true, false);
+openModel("/home/resimuser/repos/ModelicaStandardLibrary/Complex.mo",true, false);
+openModel("/home/resimuser/repos/ModelicaStandardLibrary/Modelica/package.mo",true,false);
+openModel("/home/resimuser/repos/ModelicaStandardLibrary/ModelicaTest/package.mo",true,true);Advanced.Simulation.StoreProtectedVariables := true;
+Advanced.Translation.PlaceDymolaSourceFirst := 2;
+Advanced.UI.DemandLoadClassesGUI := false;
+SetDymolaCompiler("vs", {"CCompiler=MSVC","MSVCDir=."});
+experimentSetupOutput(
+    textual=false,
+    doublePrecision=false,
+    states=true,
+    derivatives=true,
+    inputs=true,
+    outputs=true,
+    auxiliaries=true,
+    equidistant=true,
+    events=true,
+    onlyStopTime=false,
+    debug=false);
+simulateModel(
+    problem="ModelicaTest.Electrical.PowerConverters.Examples.ACDC.RectifierBridge2mPulse.HalfControlledBridge2mPulse",
+    startTime=0.0,
+    stopTime=0.1,
+    method="Dassl",
+    tolerance=1e-06,
+    resultFile="result",
+    outputInterval=0.0002);

@@ -6,7 +6,9 @@ block PWM "Pulse width modulation"
     "PWM Type" annotation (Evaluate=true);
   parameter SI.Frequency f "Switching frequency";
   parameter SI.Time startTime=0 "Start time of PWM";
-  parameter Real uMax "Maximum amplitude of signal";
+  parameter Real uMax "Maximum amplitude of signal = half of DC voltage";
+  parameter Boolean overModulation=false "With or without overmodulation?"
+    annotation(Dialog(enable=pwmType==PowerConverters.Types.PWMType.Intersective));
   parameter PowerConverters.Types.ReferenceType refType=PowerConverters.Types.ReferenceType.Triangle3
     "Type of reference signal" annotation (Evaluate=true, Dialog(enable=pwmType
            == PowerConverters.Types.PWMType.Intersective));
@@ -19,12 +21,14 @@ block PWM "Pulse width modulation"
   PowerConverters.DCAC.Control.SVPWM svPWM(
     f=f,
     startTime=startTime,
-    uMax=uMax) if pwmType == PowerConverters.Types.PWMType.SVPWM
+    uMax=2*uMax*2/3)
+               if pwmType == PowerConverters.Types.PWMType.SVPWM
     annotation (Placement(transformation(extent={{-10,30},{10,50}})));
   PowerConverters.DCAC.Control.IntersectivePWM intersectivePWM(
     f=f,
     startTime=startTime,
     uMax=uMax,
+    overModulation=overModulation,
     refType=refType) if pwmType == PowerConverters.Types.PWMType.Intersective
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
 equation
