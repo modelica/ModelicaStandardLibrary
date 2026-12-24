@@ -1,5 +1,5 @@
 time
-f2Pos.y
+f2pos.y
 unwrapAngle.y
 refFrequency.y
 unwrapAngle.der_y
