@@ -1937,7 +1937,6 @@ Otherwise the input angle <code>u</code> is wrapped to the <a href=\"https://en.
       "Derivative of angle y"
       annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
     parameter Modelica.Units.SI.Time Ti=1e-6 "Integral time constant of controller";
-    parameter Modelica.Units.SI.Angle phi0=0 "Initial angle";
     Modelica.Blocks.Math.Cos cos1
       annotation (Placement(transformation(extent={{-70,-30},{-50,-10}})));
     Modelica.Blocks.Math.Sin sin1
@@ -1946,11 +1945,12 @@ Otherwise the input angle <code>u</code> is wrapped to the <a href=\"https://en.
       annotation (Placement(transformation(extent={{-30,10},{-10,-10}})));
     Modelica.Blocks.Continuous.Integrator integralController(
       k=1,
-      initType=Modelica.Blocks.Types.Init.InitialOutput,
-      y_start=phi0)
+      initType=Modelica.Blocks.Types.Init.NoInit)
       annotation (Placement(transformation(extent={{40,-10},{60,10}})));
     Modelica.Blocks.Math.Gain gain(k=1/Ti)
       annotation (Placement(transformation(extent={{0,-10},{20,10}})));
+  initial equation
+    integralController.y = u;
   equation
     connect(u, sin1.u) annotation (Line(points={{-120,0},{-80,0},{-80,20},{-72,20}},
           color={0,0,127}));
