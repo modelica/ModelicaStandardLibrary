@@ -11,8 +11,9 @@ function maxWithoutEvent_d
 algorithm
   y_d := if u1 > u2 then u1_d else u2_d;
   annotation (
-    InlineAfterIndexReduction=true,
+    LateInline=true,
     derivative(order=2) = maxWithoutEvent_dd,
+    derivative = maxWithoutEvent_d_der,
     Documentation(info="<html>
 <p>
 This is a derivative of function

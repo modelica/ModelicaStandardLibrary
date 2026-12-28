@@ -2,7 +2,9 @@ TransformationMatrix
 QuaternionBase
 maxWithoutEvent
 maxWithoutEvent_d
+maxWithoutEvent_d_der
 maxWithoutEvent_dd
+maxWithoutEvent_dd_der
 resolve1_der
 resolve2_der
 resolveRelative_der
