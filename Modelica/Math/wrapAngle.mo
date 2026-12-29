@@ -12,7 +12,8 @@ algorithm
     y := y - 2*pi;
   end if;
 
-  annotation (Icon(graphics={
+  annotation (derivative=wrapAngle_der,
+    Icon(graphics={
         Line(points={{-90,0},{68,0}}, color={192,192,192}),
         Polygon(
           points={{90,0},{68,8},{68,-8},{90,0}},
