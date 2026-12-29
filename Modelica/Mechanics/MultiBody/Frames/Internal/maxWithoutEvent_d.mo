@@ -13,6 +13,7 @@ algorithm
   annotation (
     LateInline=true,
     derivative(order=2) = maxWithoutEvent_dd,
+    derivative = maxWithoutEvent_d_der,
     Documentation(info="<html>
 <p>
 This is a derivative of function
