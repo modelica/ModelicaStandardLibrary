@@ -1463,6 +1463,13 @@ a flange according to a given acceleration.
       // Take into account shiftTimeScaled "a*(time - shiftTime) + b"
       b := b - a*shiftTimeScaled;
     end getInterpolationCoefficients;
+  initial algorithm
+    for i in 2:size(table, 1) loop
+      assert(table[i, 1] >= table[i-1, 1],
+        "Time values of table not monotonically increasing: table["
+         + String(i - 1) + ",1] = " + String(table[i - 1, 1]) + ", table[" +
+        String(i) + ",1] = " + String(table[i, 1]));
+    end for;
   algorithm
     if size(table, 1) > 1 then
       assert(not (table[1, 1] > 0.0 or table[1, 1] < 0.0), "The first point in time has to be set to 0, but is table[1,1] = " + String(table[1, 1]));
@@ -2382,16 +2389,14 @@ The Integer output y is a step signal:
         extends Modelica.Icons.Function;
         input Real table[:, 2] "Table matrix";
     protected
-        SI.Time t_last;
         Integer n=size(table, 1) "Number of table points";
       algorithm
         if n > 0 then
           // Check whether time values are strict monotonically increasing
-          t_last := table[1, 1];
           for i in 2:n loop
-            assert(table[i, 1] > t_last,
+            assert(table[i, 1] > table[i-1, 1],
               "Time values of table not strict monotonically increasing: table["
-               + String(i - 1) + ",1] = " + String(table[i - 1, 1]) + "table[" +
+               + String(i - 1) + ",1] = " + String(table[i - 1, 1]) + ", table[" +
               String(i) + ",1] = " + String(table[i, 1]));
           end for;
 

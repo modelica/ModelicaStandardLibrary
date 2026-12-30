@@ -1077,6 +1077,33 @@ if homotopy is active, the solution accepted by the assert statement (x = 100) i
     annotation (experiment(StopTime=3));
   end IntegerTable;
 
+  model TimeTable "Compare TimeTable with the expected output, also for tables with equal time points"
+    extends Modelica.Icons.Example;
+    Modelica.Blocks.Sources.TimeTable timeTable1(table=[0, 0; 1, 1; 2, 4])
+      annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
+    Modelica.Blocks.Sources.TimeTable timeTable2(table=[0, 0; 1, 0; 1, 1; 2, 1; 2, 3])
+      "Two discontinuities, the second one at the end of the table"
+      annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
+    Modelica.Blocks.Sources.TimeTable timeTable3(table=[0, 0; 1, 1; 1, 5; 1, 2; 2, 4])
+      "Three equal time points"
+      annotation (Placement(transformation(extent={{-80,-20},{-60,0}})));
+    Modelica.Blocks.Sources.TimeTable timeTable4(table=[0, 1; 1, 3; 2, 3], startTime=0.5, shiftTime=1, offset=2)
+      "Starts before the first time point"
+      annotation (Placement(transformation(extent={{-80,-60},{-60,-40}})));
+    Real expected1 = if time < 1 then time else 3*time - 2;
+    Real expected2 = if time < 1 then 0 elseif time < 2 then 1 else 3;
+    Real expected3 = if time < 1 then time else 2*time;
+    Real expected4 = if time < 0.5 then 2 elseif time < 2 then 2*time + 1 else 5;
+    Real distance = noEvent(min({abs(time - 0.5), abs(time - 1), abs(time - 2)}))
+      "Time to the nearest event";
+  equation
+    assert(noEvent(distance < 1e-6 or abs(timeTable1.y - expected1) < 1e-6), "Wrong output of timeTable1");
+    assert(noEvent(distance < 1e-6 or abs(timeTable2.y - expected2) < 1e-6), "Wrong output of timeTable2");
+    assert(noEvent(distance < 1e-6 or abs(timeTable3.y - expected3) < 1e-6), "Wrong output of timeTable3");
+    assert(noEvent(distance < 1e-6 or abs(timeTable4.y - expected4) < 1e-6), "Wrong output of timeTable4");
+    annotation (experiment(StopTime=3));
+  end TimeTable;
+
   model BooleanTable
     extends Modelica.Icons.Example;
     Modelica.Blocks.Sources.BooleanTable booleanTable1(table={1,1.5,2})
