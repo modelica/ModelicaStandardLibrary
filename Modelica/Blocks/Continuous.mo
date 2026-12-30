@@ -2355,7 +2355,9 @@ ITEA <a href=\"https://itea4.org/project/eurosyslib.html\">EUROSYSLIB</a> resear
              c0[j+1] := w_cut2*alpha^2;
           end for;
 
-          cn :=w_band*w_cut;
+          // The base filter has the numerator product(cr)*product(c0) (gain 1 at frequency 0),
+          // distributed equally over the PT2 terms
+          cn :=w_band*w_cut*(product(cr_in)*product(c0_in))^(1/size(c0, 1));
 
       end bandPass;
 
@@ -2811,8 +2813,9 @@ This representation has the following transfer function:
         Real cr[0];
         Real c0[size(a,1)];
         Real c1[size(a,1)];
-        Real cn;
         Real bb;
+        Real w02=(2*Modelica.Constants.pi)^2*f_min*f_max
+            "Square of center angular frequency (= zeros of all second order terms)";
       algorithm
         // Get coefficients of band stop filter at f_cut
         (cr, c0, c1) :=coefficients.bandStop(cr_in, c0_in, c1_in, f_min, f_max);
@@ -2827,7 +2830,7 @@ This representation has the following transfer function:
           b[i]  := sqrt(bb);
           ku[i] := c0[i]/b[i];
           k1[i] := 2*a[i]/ku[i];
-          k2[i] := (c0[i] + a[i]^2 - b[i]^2)/(b[i]*ku[i]);
+          k2[i] := (w02 + a[i]^2 - b[i]^2)/(b[i]*ku[i]);
         end for;
 
         annotation (Documentation(info="<html>
@@ -2844,7 +2847,7 @@ der(x2) = b*x1 + a*x2;
 
           ku = (a^2 + b^2)/b
           k1 = 2*a/ku
-          k2 = (c0 + a^2 - b^2)/(b*ku)
+          k2 = (w02 + a^2 - b^2)/(b*ku)
 </pre></blockquote>
 <p>
 This representation has the following transfer function:
@@ -2864,12 +2867,12 @@ This representation has the following transfer function:
     y  = k1*x1 + k2*x2 + u
        = (k1*ku*(s-a) + k2*b*ku + s^2 - 2*a*s + a^2 + b^2) / (s^2 - 2*a*s + a^2 + b^2)*u
        = (s^2 + (k1*ku-2*a)*s + k2*b*ku - k1*ku*a + a^2 + b^2) / (s^2 - 2*a*s + a^2 + b^2)*u
-       = (s^2 + c0 + a^2 - b^2 - 2*a^2 + a^2 + b^2) / (s^2 - 2*a*s + a^2 + b^2)*u
-       = (s^2 + c0) / (s^2 - 2*a*s + a^2 + b^2)*u
+       = (s^2 + w02 + a^2 - b^2 - 2*a^2 + a^2 + b^2) / (s^2 - 2*a*s + a^2 + b^2)*u
+       = (s^2 + w02) / (s^2 - 2*a*s + a^2 + b^2)*u
 
   comparing coefficients with
-    y = (s^2 + c0) / (s^2 + c1*s + c0)*u  ->  a = -c1/2
-                                              b = sqrt(c0 - a^2)
+    y = (s^2 + w02) / (s^2 + c1*s + c0)*u  ->  a = -c1/2
+                                               b = sqrt(c0 - a^2)
 
   comparing with eigenvalue representation:
     (s - (a+jb))*(s - (a-jb)) = s^2 -2*a*s + a^2 + b^2

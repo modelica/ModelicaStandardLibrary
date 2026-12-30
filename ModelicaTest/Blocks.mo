@@ -1757,6 +1757,82 @@ This shows the improvements in the numerics when balance=true is set.
                   textString="filters")}));
     end Basic;
 
+    model BandFilterGain
+      "Check the gain of band pass and band stop filters at the center and at the edges of the band"
+      extends Modelica.Icons.Example;
+      import Modelica.Constants.pi;
+      import Modelica.Blocks.Types.AnalogFilter;
+      import Modelica.Blocks.Types.FilterType;
+
+      block Gain "Gain of a filter for a sine input, by Fourier analysis over 20 periods"
+        extends Modelica.Blocks.Icons.Block;
+        parameter AnalogFilter analogFilter "Analog filter characteristics";
+        parameter FilterType filterType "Type of filter";
+        parameter Integer order "Order of filter";
+        parameter SI.Frequency f "Frequency of the sine input";
+        parameter Real expected "Expected gain";
+        parameter Real tolerance=0.002 "Allowed absolute deviation";
+        parameter SI.Time settlingTime=40 "Time until the start transient has decayed";
+        final parameter SI.Time endTime=settlingTime + 20/f "End of the Fourier analysis";
+        Modelica.Blocks.Continuous.Filter filter(
+          analogFilter=analogFilter,
+          filterType=filterType,
+          order=order,
+          f_min=3,
+          f_cut=4);
+        Real c(start=0, fixed=true) "Cosine integral";
+        Real s(start=0, fixed=true) "Sine integral";
+        Real gain "Gain, valid from endTime";
+      equation
+        filter.u = sin(2*pi*f*time);
+        der(c) = if time > settlingTime and time < endTime then 2*filter.y*cos(2*pi*f*time) else 0;
+        der(s) = if time > settlingTime and time < endTime then 2*filter.y*sin(2*pi*f*time) else 0;
+        gain = sqrt(c^2 + s^2)*f/20;
+        assert(time <= endTime or abs(gain - expected) < tolerance, "Wrong gain of the filter: "
+           + String(gain) + " instead of " + String(expected));
+      end Gain;
+
+      block FourFilters "Gain of a filter for each of the filter characteristics"
+        extends Modelica.Blocks.Icons.Block;
+        parameter FilterType filterType "Type of filter";
+        parameter Integer order "Order of the filters";
+        parameter SI.Frequency f "Frequency of the sine input";
+        parameter Real expected "Expected gain";
+        Gain criticalDamping(
+          analogFilter=AnalogFilter.CriticalDamping,
+          filterType=filterType, order=order, f=f, expected=expected);
+        Gain bessel(
+          analogFilter=AnalogFilter.Bessel,
+          filterType=filterType, order=order, f=f, expected=expected);
+        Gain butterworth(
+          analogFilter=AnalogFilter.Butterworth,
+          filterType=filterType, order=order, f=f, expected=expected);
+        Gain chebyshevI(
+          analogFilter=AnalogFilter.ChebyshevI,
+          filterType=filterType, order=order, f=f, expected=expected);
+      end FourFilters;
+
+      constant Real edge=10^(-3/20) "Gain of a normalized filter at the edges of the band";
+      FourFilters bandPass1(filterType=FilterType.BandPass, order=1, f=sqrt(3*4), expected=1);
+      FourFilters bandPass2(filterType=FilterType.BandPass, order=2, f=sqrt(3*4), expected=1);
+      FourFilters bandPass3(filterType=FilterType.BandPass, order=3, f=sqrt(3*4), expected=1);
+      FourFilters bandStop1(filterType=FilterType.BandStop, order=1, f=sqrt(3*4), expected=0);
+      FourFilters bandStop2(filterType=FilterType.BandStop, order=2, f=sqrt(3*4), expected=0);
+      FourFilters bandStop3(filterType=FilterType.BandStop, order=3, f=sqrt(3*4), expected=0);
+      FourFilters bandPassLowerEdge(filterType=FilterType.BandPass, order=3, f=3, expected=edge);
+      FourFilters bandPassUpperEdge(filterType=FilterType.BandPass, order=3, f=4, expected=edge);
+      FourFilters bandStopLowerEdge(filterType=FilterType.BandStop, order=3, f=3, expected=edge);
+      FourFilters bandStopUpperEdge(filterType=FilterType.BandStop, order=3, f=4, expected=edge);
+      annotation (experiment(StopTime=47, Tolerance=1e-8), Documentation(info="<html>
+<p>
+All filters have the band from 3&nbsp;Hz to 4&nbsp;Hz. At the center of the band, sqrt(3*4)&nbsp;Hz, a band pass
+filter must have the gain 1 and a band stop filter the gain 0. At the edges of the band the gain of a normalized
+filter must be -3&nbsp;dB. The gain is determined from the response to a sine input, after the start transient
+has decayed.
+</p>
+</html>"));
+    end BandFilterGain;
+
     block DifferentFilterTypes
       extends Modelica.Blocks.Icons.Block;
       Basic lowPass(
