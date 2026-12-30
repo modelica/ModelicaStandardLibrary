@@ -2070,7 +2070,7 @@ U*H*transpose(U) = [1.0, 2.0, 3.0;
     Integer info;
 
   algorithm
-    if size(A, 1) > 1 then
+    if size(A, 1) > 0 then
       (S,QZ,alphaReal,alphaImag,info) := Matrices.LAPACK.dgees(A);
       assert(info == 0, "The output info of LAPACK.dgees should be zero, else if\n
      info < 0:  if info = -i, the i-th argument of dgees had an illegal value\n
@@ -3702,7 +3702,7 @@ X = [1.633, -0.761,  0.575, -0.656;
     Integer info;
 
   algorithm
-    if n > 1 and m > 1 then
+    if n > 0 and m > 0 then
       if AisSchur then
         S := A;
         U := identity(n);
@@ -3897,6 +3897,9 @@ X = [0.0,  0.0,  1.0;
       if X[1, 1]*G[1, 1] < A[1, 1] then
         X := matrix((A[1, 1] + sqrt(A[1, 1]*A[1, 1] + G[1, 1]*Q[1, 1]))/G[1, 1]);
       end if;
+      // eigenvalues of the Hamiltonian matrix, the stable one first as for n > 1
+      alphaReal := {-1,1}*sqrt(A[1, 1]*A[1, 1] + G[1, 1]*Q[1, 1]);
+      alphaImag := {0,0};
     else
       X := fill(
             0,
@@ -4239,7 +4242,7 @@ X  = [7.5735,   -3.1426,  2.7205, -2.5958;
     X := zeros(n, m);
     k := m;
 
-    if n > 1 and m > 1 then
+    if n > 0 and m > 0 then
       if AisHess then
         H := A;
         U := identity(n);
@@ -4305,14 +4308,6 @@ X  = [7.5735,   -3.1426,  2.7205, -2.5958;
           *transpose(Z);
       end if;
 
-    elseif n == 1 and m == 1 then
-      // simple scalar equation
-      X[1, 1] := C[1, 1]/(A[1, 1]*B[1, 1] + sgn);
-    else
-      X := fill(
-            0,
-            0,
-            0);
     end if;
 
     annotation (Documentation(info="<html>

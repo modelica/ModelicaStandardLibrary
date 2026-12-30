@@ -1,0 +1,15 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Math.TestMatricesSize1"
+
+// Test info
+generationTool = Dymola 2027x (Dymola Version 2027x, 2026-10-28), 64-bit, Windows
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 7ac7a113d with the changes of branch fix-matrices-1x1
+generationDateAndTime = 2026-12-30 00:23:12 UTC
+
+// Experiment settings
+StartTime = 0
+StopTime = 0.1
+Interval = 0.0002
+Tolerance = 1e-06
+Solver = Dassl

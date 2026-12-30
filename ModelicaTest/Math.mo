@@ -861,6 +861,69 @@ extends Modelica.Icons.ExamplesPackage;
         Tolerance=1e-09));
   end TestErf;
 
+  function matricesSize1 "Test Matrices functions with matrices that have one row or one column"
+    extends Modelica.Icons.Function;
+    import Modelica.Math.Matrices;
+    input Real d=0 "Added to A, to avoid evaluation during translation";
+    output Boolean ok;
+  protected
+    constant Real eps=1e-12;
+    Real A1[1,1]=[2 + d];
+    Real B1[1,1]=[3];
+    Real A3[3,3]=[2 + d,1,0;1,3,1;0,1,4];
+    Real C11[1,1]=[10];
+    Real C13[1,3]=[1,2,3];
+    Real C31[3,1]=[1;2;3];
+    Real S[1,1];
+    Real QZ[1,1];
+    Real alphaReal[1];
+    Real alphaImag[1];
+    Real X11[1,1];
+    Real X13[1,3];
+    Real X31[3,1];
+    Real eigReal[2];
+    Real eigImag[2];
+    Real X03[0,3];
+  algorithm
+    (S,QZ,alphaReal,alphaImag) := Matrices.realSchur(A1);
+    assert(abs(S[1, 1] - A1[1, 1]) < eps and abs(abs(QZ[1, 1]) - 1) < eps, "realSchur failed");
+    assert(abs(alphaReal[1] - A1[1, 1]) < eps and abs(alphaImag[1]) < eps, "realSchur: wrong eigenvalue");
+
+    X11 := Matrices.continuousSylvester(A1, B1, C11);
+    assert(abs(A1[1, 1]*X11[1, 1] + X11[1, 1]*B1[1, 1] - C11[1, 1]) < eps, "continuousSylvester 1x1 failed");
+    X13 := Matrices.continuousSylvester(A1, A3, C13);
+    assert(max(abs(A1*X13 + X13*A3 - C13)) < eps, "continuousSylvester 1x3 failed");
+    X31 := Matrices.continuousSylvester(A3, A1, C31);
+    assert(max(abs(A3*X31 + X31*A1 - C31)) < eps, "continuousSylvester 3x1 failed");
+
+    for sgn in {-1,1} loop
+      X11 := Matrices.discreteSylvester(A1, B1, C11, sgn=sgn);
+      assert(abs(A1[1, 1]*X11[1, 1]*B1[1, 1] + sgn*X11[1, 1] - C11[1, 1]) < eps, "discreteSylvester 1x1 failed");
+      X13 := Matrices.discreteSylvester(A1, A3, C13, sgn=sgn);
+      assert(max(abs(A1*X13*A3 + sgn*X13 - C13)) < eps, "discreteSylvester 1x3 failed");
+      X31 := Matrices.discreteSylvester(A3, A1, C31, sgn=sgn);
+      assert(max(abs(A3*X31*A1 + sgn*X31 - C31)) < eps, "discreteSylvester 3x1 failed");
+    end for;
+    X03 := Matrices.discreteSylvester(fill(0.0, 0, 0), A3, fill(0.0, 0, 3));
+
+    // 4*X - X^2 + 1 = 0, eigenvalues of the Hamiltonian matrix [2, -1; -1, -2]
+    (X11,eigReal,eigImag) := Matrices.continuousRiccati(A1, [1.0], [1.0], [1.0]);
+    assert(abs(2*A1[1, 1]*X11[1, 1] - X11[1, 1]^2 + 1) < eps, "continuousRiccati 1x1 failed");
+    assert(max(abs(eigReal - {-1,1}*sqrt(A1[1, 1]^2 + 1))) < eps and max(abs(eigImag)) < eps,
+      "continuousRiccati 1x1: wrong eigenvalues");
+    ok := true;
+  end matricesSize1;
+
+  model TestMatricesSize1 "Test Matrices functions with matrices that have one row or one column"
+    extends Modelica.Icons.Example;
+    Boolean ok;
+  algorithm
+    when initial() then
+      ok := matricesSize1(time);
+    end when;
+    annotation (experiment(StopTime=0.1));
+  end TestMatricesSize1;
+
   package Random
     function randomNumbers
       "Demonstrate the generation of uniform random numbers in the range 0..1"
