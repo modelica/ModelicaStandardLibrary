@@ -1,0 +1,15 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Blocks.TimeTable"
+
+// Test info
+generationTool = Dymola 2027x (Dymola Version 2027x, 2026-10-28), 64-bit, Windows
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 7ac7a113d with the changes of branch fix-table-time-checks
+generationDateAndTime = 2026-12-30 06:34:49 UTC
+
+// Experiment settings
+StartTime = 0
+StopTime = 3
+Interval = 0.006
+Tolerance = 1e-06
+Solver = Dassl
