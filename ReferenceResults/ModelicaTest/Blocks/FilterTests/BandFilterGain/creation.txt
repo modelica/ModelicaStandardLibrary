@@ -1,0 +1,15 @@
+[ResultCreationLog]
+modelName = "ModelicaTest.Blocks.FilterTests.BandFilterGain"
+
+// Test info
+generationTool = Dymola 2027x (Dymola Version 2027x, 2026-10-28), 64-bit, Windows
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 7ac7a113d with the changes of branch fix-bandpass-bandstop-filter
+generationDateAndTime = 2026-12-30 00:24:43 UTC
+
+// Experiment settings
+StartTime = 0
+StopTime = 47
+Interval = 0.094
+Tolerance = 1e-08
+Solver = Dassl

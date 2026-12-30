@@ -1,49 +1,15 @@
 [ResultCreationLog]
-modelName="ModelicaTest.Blocks.FilterTests.AllOptions"
+modelName = "ModelicaTest.Blocks.FilterTests.AllOptions"
 
 // Test info
-generationTool="Dymola Version 2020x (64-bit), 2019-10-10"
-generationDateAndTime="2020-05-05T02:32:26Z"
-gitURL="https://github.com/modelica/ModelicaStandardLibrary.git"
-gitRevision=bd753330a
-gitStatus="D Modelica/Resources/C-Sources/ModelicaInternal.c, M ModelicaServices/package.mo"
-testPC="LAPTOP"
-testOS="Microsoft Windows [Version 10.0.18363.815]"
-testUser="tbeu"
-testDescription="Reg test MSL v4.0.0-rc.1"
+generationTool = Dymola 2027x (Dymola Version 2027x, 2026-10-28), 64-bit, Windows
+gitURL = https://github.com/hubertus65/ModelicaStandardLibrary
+gitRevision = 7ac7a113d with the changes of branch fix-bandpass-bandstop-filter
+generationDateAndTime = 2026-12-30 00:23:39 UTC
 
-// Experiment settings (standardized annotation)
-StartTime=0
-StopTime=1.1 // from model
-Interval=0.00022 // (stopTime-startTime)/5000
-Tolerance=1e-06 // used default, because no tolerance annotation in model
-
-// Experiment settings (tool specific)
-// The following lines can be used as mos-script in Dymola
-Advanced.PedanticModelica := false;
-SetDymolaCompiler("vs", {"MSVCDir=c:/Program Files (x86)/Microsoft Visual Studio/2017/Community/VC/Auxiliary/Build"});
-Evaluate := false;
-OutputCPUtime := false;
-translateModel("ModelicaTest.Blocks.FilterTests.AllOptions");
-Advanced.StoreProtectedVariables := true;
-Advanced.EfficientMinorEvents := false;
-Advanced.PlaceDymolaSourceFirst := 2;
-experimentSetupOutput(
-  textual=false,
-  doublePrecision=true,
-  states=true,
-  derivatives=true,
-  inputs=true,
-  outputs=true,
-  auxiliaries=true,
-  equidistant=true,
-  events=true,
-  debug=false);
-simulateModel(
-  problem="ModelicaTest.Blocks.FilterTests.AllOptions",
-  startTime=0,
-  stopTime=1.1,
-  outputInterval=0.00022,
-  method="Dassl",
-  tolerance=1e-06,
-  resultFile="AllOptions");
+// Experiment settings
+StartTime = 0
+StopTime = 1.1
+Interval = 0.00022
+Tolerance = 1e-06
+Solver = Dassl
